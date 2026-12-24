@@ -41,8 +41,14 @@ const server = http.createServer((req, res) => {
 })
 
 /* ── Concept poster ─────────────────────────────────────────────── */
-function concept({ brand, line, ar, img, bg, accent, text, mode = 'full', align = 'left' }) {
-  const imgBlock = `<img class="img" src="/media/src/${img}.webp" alt="">`
+function fit(brand, cap) {
+  const per = 0.72 // Archivo Black average advance in em
+  return Math.min(cap, Math.floor(1060 / (brand.length * per)))
+}
+
+function concept({ brand, line, ar, img, bg, accent, text, mode = 'full', align = 'left', flip = false, mono = false }) {
+  const imgStyle = `${flip ? 'transform:scaleX(-1);' : ''}${mono ? 'filter:grayscale(1) contrast(1.25);' : ''}`
+  const imgBlock = `<img class="img" src="/media/src/${img}.webp" alt="" style="${imgStyle}">`
   if (mode === 'full') {
     return page(
       `
@@ -56,7 +62,7 @@ function concept({ brand, line, ar, img, bg, accent, text, mode = 'full', align 
         <div class="mono" style="font-size:11px;color:${text};opacity:.6">CONCEPT · UNOFFICIAL DESIGN STUDY</div>
       </div>
       <div style="margin-top:auto;text-align:${align}">
-        <div class="disp" style="font-size:${brand.length > 9 ? 128 : 190}px;color:${text};line-height:.82">${brand}</div>
+        <div class="disp" style="font-size:${fit(brand, 186)}px;color:${text};line-height:.82">${brand}</div>
         <div style="width:120px;height:4px;background:${accent};margin:22px ${align === 'right' ? '0 22px auto' : '0 0 22px'}"></div>
         <div class="disp" style="font-size:40px;color:${text};text-transform:none;letter-spacing:0;line-height:1.15;max-width:820px">${line}</div>
         <div class="ar" style="font-size:34px;color:${accent};margin-top:14px">${ar}</div>
@@ -82,7 +88,7 @@ function concept({ brand, line, ar, img, bg, accent, text, mode = 'full', align 
         <div class="mono" style="font-size:11px;color:${text};opacity:.6">CONCEPT · UNOFFICIAL DESIGN STUDY</div>
       </div>
       <div style="margin-top:auto">
-        <div class="disp" style="font-size:${brand.length > 9 ? 120 : 172}px;color:${text};line-height:.82">${brand}</div>
+        <div class="disp" style="font-size:${fit(brand, 168)}px;color:${text};line-height:.82">${brand}</div>
         <div style="display:flex;gap:26px;align-items:flex-end;margin-top:20px">
           <div style="width:110px;height:4px;background:${accent};margin-bottom:12px"></div>
           <div>
@@ -126,7 +132,7 @@ function concept({ brand, line, ar, img, bg, accent, text, mode = 'full', align 
 
 const CONCEPTS = [
   { name: 'concept-nike', brand: 'NIKE', line: 'Run the dark out.', ar: 'اجري والدنيا تنوّر', img: 'sneaker', bg: '#140507', accent: '#e01b2f', text: '#f7ede4', mode: 'full' },
-  { name: 'concept-adidas', brand: 'ADIDAS', line: 'Three lines, one direction.', ar: 'تلات خطوط، اتجاه واحد', img: 'sneaker', bg: '#0c0c0c', accent: '#f7ede4', text: '#f7ede4', mode: 'panel' },
+  { name: 'concept-adidas', brand: 'ADIDAS', line: 'Three lines, one direction.', ar: 'تلات خطوط، اتجاه واحد', img: 'sneaker', bg: '#f4f4f1', accent: '#111111', text: '#111111', mode: 'panel', flip: true, mono: true },
   { name: 'concept-spotify', brand: 'SPOTIFY', line: 'Sound you can see.', ar: 'صوت بيتشاف', img: 'headphones', bg: '#07110c', accent: '#1db954', text: '#f2fff7', mode: 'full' },
   { name: 'concept-starbucks', brand: 'STARBUCKS', line: 'The slow ten minutes.', ar: 'عشر دقايق على مهلها', img: 'coffeecup', bg: '#06251b', accent: '#d8c3a0', text: '#f4efe4', mode: 'split' },
   { name: 'concept-cocacola', brand: 'COCA-COLA', line: 'Ice cold, always.', ar: 'ساقعة على طول', img: 'can', bg: '#7a0510', accent: '#f7ede4', text: '#f7ede4', mode: 'full' },

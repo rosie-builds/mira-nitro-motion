@@ -317,6 +317,18 @@ input, textarea, select { font: inherit; color: inherit; }
     text-transform: uppercase;
   }
   [dir='rtl'] .mh-name { font-family: var(--font-ar); font-weight: 700; text-transform: none; font-size: 17px; }
+  .mheader::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: -14px;
+    height: calc(100% + 26px);
+    width: 100vw;
+    background: linear-gradient(180deg, var(--bg) 0%, var(--bg) 66%, transparent 100%);
+    z-index: -1;
+    pointer-events: none;
+  }
   .mh-burger { display: grid; gap: 4px; }
   .mh-burger i { display: block; width: 17px; height: 1.6px; background: currentColor; border-radius: 2px; }
 }
@@ -551,7 +563,7 @@ input, textarea, select { font: inherit; color: inherit; }
 .hero-scroll {
   display: flex;
   width: fit-content;
-  margin: 0 auto 12px;
+  margin: 0 0 12px auto;
   align-items: center;
   gap: 8px;
   font-family: var(--font-mono);
@@ -559,7 +571,6 @@ input, textarea, select { font: inherit; color: inherit; }
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--muted-2);
-  margin: 0 0 10px;
 }
 .scroll-icon { transform: rotate(180deg); animation: nudge 2s ease-in-out infinite; }
 
