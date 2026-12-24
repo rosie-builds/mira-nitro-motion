@@ -5,3 +5,5 @@ dist
 shot*.mjs
 dbg*.mjs
 .vercel
+shots/
+tools/out/

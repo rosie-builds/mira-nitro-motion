@@ -3,17 +3,21 @@
 A portfolio site for Mira Nitro: video editor, motion designer and brand designer.
 Bold editorial layout, one accent colour, real photography, full English / Arabic (RTL) support and a light / dark theme.
 
-Live: **https://mira-nitro-motion.vercel.app**
+Live: **https://mira-motion.vercel.app**
 
 ![Hero](docs/screens/01-hero.png)
 
-| Work | Showreel |
+| Services | Works |
 | --- | --- |
-| ![Work](docs/screens/02-work.png) | ![Showreel](docs/screens/03-reel.png) |
+| ![Services](docs/screens/02-services.png) | ![Works](docs/screens/03-works.png) |
 
-| Contact | Mobile | Arabic (RTL) |
+| Concept work | Mobile (390px) |
+| --- | --- |
+| ![Concepts](docs/screens/04-concepts.png) | ![Mobile](docs/screens/05-mobile.png) |
+
+| Mobile menu | Assistant | Arabic (RTL) |
 | --- | --- | --- |
-| ![Contact](docs/screens/04-contact.png) | ![Mobile](docs/screens/05-mobile.png) | ![Arabic](docs/screens/06-arabic.png) |
+| ![Menu](docs/screens/06-mobile-menu.png) | ![Assistant](docs/screens/07-assistant.png) | ![Arabic](docs/screens/08-arabic.png) |
 
 ## Stack
 
