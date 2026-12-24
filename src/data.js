@@ -409,8 +409,8 @@ export const clients = ['NOVA', 'PULSE', 'AXIOM', 'MAISON D’OR', 'HALO', 'SIDR
 
 export const credits = [
   { file: 'reel.webp', title: 'Editing timeline', url: 'https://www.pexels.com/photo/8774464/' },
-  { file: 'p1.webp', title: 'Cinema camera on set', url: 'https://www.pexels.com/photo/38059008/' },
-  { file: 'p2.webp', title: 'Neon portrait', url: 'https://www.pexels.com/photo/39304648/' },
+  { file: 'p1.webp', title: 'Film set with lighting crew', url: 'https://www.pexels.com/photo/8089662/' },
+  { file: 'p2.webp', title: 'Neon light installation', url: 'https://www.pexels.com/photo/7317292/' },
   { file: 'p3.webp', title: 'Neon pyramid render', url: 'https://www.pexels.com/photo/29751267/' },
   { file: 'p4.webp', title: 'Brand stationery mockup', url: 'https://www.pexels.com/photo/7598007/' },
   { file: 'p5.webp', title: 'Red light portrait', url: 'https://www.pexels.com/photo/6835818/' },
