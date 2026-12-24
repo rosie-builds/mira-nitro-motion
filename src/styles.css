@@ -533,7 +533,9 @@ html[dir='rtl'] .marquee-track { animation-name: slide-rtl; }
   .why-card:nth-child(5) { grid-column: auto; }
   .field-row { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; }
-  .hero-meta { font-size: 11.5px; }
+  .hero-meta { font-size: 11.5px; row-gap: 6px; }
+  .hero-meta .sep { display: none; }
+  .hero-meta .rule { width: 24px; }
   .sticker { width: 76px; height: 76px; inset-inline-start: -12px; bottom: 40px; font-size: 9px; }
   .photo-tag { display: none; }
   .stat-value { font-size: 40px; }

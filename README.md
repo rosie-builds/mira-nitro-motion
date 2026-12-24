@@ -7,6 +7,14 @@ Live: **https://mira-nitro-motion.vercel.app**
 
 ![Hero](docs/screens/01-hero.png)
 
+| Work | Showreel |
+| --- | --- |
+| ![Work](docs/screens/02-work.png) | ![Showreel](docs/screens/03-reel.png) |
+
+| Contact | Mobile | Arabic (RTL) |
+| --- | --- | --- |
+| ![Contact](docs/screens/04-contact.png) | ![Mobile](docs/screens/05-mobile.png) | ![Arabic](docs/screens/06-arabic.png) |
+
 ## Stack
 
 - React 18 + Vite 5 (static build, no backend)
