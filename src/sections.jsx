@@ -178,7 +178,7 @@ export function ConceptWork() {
         <div className="concept-grid">
           {concepts.map((c, i) => (
             <article className="concept-card" key={c.id} data-reveal style={{ '--d': `${i * 55}ms` }}>
-              <button className="concept-media" onClick={() => openProject({ ...c, title: c.brand, sub: c.line })}>
+              <button className="concept-media" onClick={() => openProject({ ...c, title: `${tr(conceptBlock.badge, lang)} — ${c.brand}`, sub: c.line })}>
                 <img src={c.img} alt={`${c.brand} concept poster`} loading="lazy" />
                 <span className="concept-badge">{tr(conceptBlock.badge, lang)}</span>
                 <span className="concept-zoom">
@@ -186,7 +186,9 @@ export function ConceptWork() {
                 </span>
               </button>
               <div className="concept-meta">
-                <h3 className="display">{c.brand}</h3>
+                <h3 className="display">
+                  <span className="concept-kicker">{tr(conceptBlock.badge, lang)}</span> — {c.brand}
+                </h3>
                 <p>{tr(c.line, lang)}</p>
               </div>
             </article>
