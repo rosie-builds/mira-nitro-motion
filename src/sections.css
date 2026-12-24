@@ -753,6 +753,7 @@
 
   .about-grid { grid-template-columns: 1fr; }
   .about-photo { aspect-ratio: 4 / 3.4; border-radius: 20px; }
+  .about-stamp { display: none; }
   .tools-row { grid-template-columns: repeat(5, 1fr); gap: 6px; }
   .tool-card { padding: 12px 4px; }
   .tool-name { font-size: 7.5px; letter-spacing: 0; }
