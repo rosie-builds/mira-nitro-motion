@@ -189,9 +189,6 @@ function Hero() {
             <div className="portrait-frame">
               <img src="/media/mira-hero.webp" alt="Mira Nitro" width="804" height="1429" fetchPriority="high" />
             </div>
-            <div className="portrait-ribbon" aria-hidden="true">
-              <Ribbon items={tr(hero.marquee, lang)} tilt={-6} speed={34} />
-            </div>
             <span className="portrait-badge">
               <span className="portrait-badge-dot" aria-hidden="true" />
               {tr(hero.avail, lang)}
@@ -316,6 +313,14 @@ export default function App() {
   const [worksFilter, setWorksFilter] = useState('all')
   const [menuOpen, setMenuOpen] = useState(false)
   const active = useActiveSection(SECTION_IDS)
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 260)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   useReveal()
 
@@ -328,7 +333,8 @@ export default function App() {
     root.setAttribute('data-theme', theme)
     root.setAttribute('lang', lang)
     root.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr')
-  }, [lang, theme])
+    root.setAttribute('data-scrolled', scrolled ? 'true' : 'false')
+  }, [lang, theme, scrolled])
 
   useEffect(() => {
     const lock = project || loginOpen || creditsOpen || menuOpen
