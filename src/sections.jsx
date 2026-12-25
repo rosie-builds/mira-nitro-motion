@@ -285,17 +285,20 @@ export function Contact() {
     setSent(true)
   }
 
+  const mailto = CONTACT.verified ? `mailto:${CONTACT.email}` : null
   const cards = [
     { icon: 'pin', label: contactBlock.cards.address, value: tr(CONTACT.address, lang), href: null },
-    { icon: 'mail', label: contactBlock.cards.email, value: CONTACT.email, href: `mailto:${CONTACT.email}` },
-    { icon: 'phone', label: contactBlock.cards.phone, value: CONTACT.phone, href: `tel:${CONTACT.phone.replace(/\s/g, '')}` },
+    { icon: 'mail', label: contactBlock.cards.email, value: CONTACT.email, href: mailto, ltr: true },
+    { icon: 'phone', label: contactBlock.cards.phone, value: CONTACT.phone, href: CONTACT.verified ? `tel:${CONTACT.phone.replace(/\s/g, '')}` : null, ltr: true },
     {
       icon: 'whatsapp',
       label: contactBlock.cards.whatsapp,
       value: tr(contactBlock.cards.whatsappCta, lang),
-      href: `https://wa.me/${CONTACT.whatsapp.replace(/[^\d]/g, '')}`
+      href: CONTACT.verified ? `https://wa.me/${CONTACT.whatsapp.replace(/[^\d]/g, '')}` : null
     },
-    { icon: 'clock', label: contactBlock.cards.response, value: tr(CONTACT.response, lang), href: null }
+    ...(CONTACT.verified
+      ? [{ icon: 'clock', label: contactBlock.cards.response, value: tr(CONTACT.response, lang), href: null }]
+      : [])
   ]
 
   return (
@@ -384,7 +387,7 @@ export function Contact() {
                   </span>
                   <span className="contact-text">
                     <small>{tr(c.label, lang)}</small>
-                    <strong>{c.value}</strong>
+                    <strong className={c.ltr ? 'num' : undefined}>{c.value}</strong>
                   </span>
                   {c.href ? (
                     <span className="contact-go">
@@ -439,7 +442,7 @@ export function Footer() {
             <a className="btn btn-cream" href="#contact">
               {tr(footer.cta1, lang)} <Icon name="spark" />
             </a>
-            <a className="btn btn-ghost" href={`mailto:${CONTACT.email}`}>
+            <a className="btn btn-ghost" href={CONTACT.verified ? `mailto:${CONTACT.email}` : '#contact'}>
               {tr(footer.cta2, lang)} <Icon name="whatsapp" />
             </a>
           </div>
@@ -471,10 +474,18 @@ export function Footer() {
             <h4>{tr(footer.touch, lang)}</h4>
             <ul>
               <li>
-                <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+                {CONTACT.verified ? (
+                  <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+                ) : (
+                  <span className="num">{CONTACT.email}</span>
+                )}
               </li>
               <li>
-                <a href={`tel:${CONTACT.phone.replace(/\s/g, '')}`}>{CONTACT.phone}</a>
+                {CONTACT.verified ? (
+                  <a href={`tel:${CONTACT.phone.replace(/\s/g, '')}`}>{CONTACT.phone}</a>
+                ) : (
+                  <span className="num">{CONTACT.phone}</span>
+                )}
               </li>
               <li>{tr(CONTACT.address, lang)}</li>
             </ul>

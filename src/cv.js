@@ -1,5 +1,6 @@
 // Minimal, dependency-free PDF writer for the CV download.
 // Produces a valid single-page A4 PDF with Helvetica text.
+import { CONTACT } from './data.js'
 
 const esc = (s) => String(s).replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)')
 
@@ -44,7 +45,7 @@ export function downloadCv() {
   const lines = [
     { text: 'MIRA NITRO', size: 26, bold: true, gap: 20 },
     { text: 'Video Editor  ·  Motion Designer  ·  Brand Designer', size: 11, gap: 16 },
-    { text: 'Cairo, Egypt  |  hello@miranitro.studio  |  miranitro.studio', size: 10, gap: 22, rule: true },
+    { text: `Cairo, Egypt  |  ${CONTACT.verified ? `${CONTACT.email}  |  ` : ''}miranitro.studio`, size: 10, gap: 22, rule: true },
     { text: 'PROFILE', size: 11, bold: true, gap: 15 },
     {
       text: 'Video editor and motion designer with 6+ years in the timeline. I build reels,',

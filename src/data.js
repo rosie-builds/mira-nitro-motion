@@ -4,6 +4,12 @@
 export const L = (en, ar) => ({ en, ar })
 
 export const CONTACT = {
+  // Single switch for the contact details below.
+  // While false the site shows email / phone / WhatsApp as plain text (no
+  // mailto: or tel: links), drops the reply-time promise, and keeps them out
+  // of the CV and the assistant's answers. Set the real values, flip to true,
+  // and everything comes back — no other file needs touching.
+  verified: false,
   email: 'hello@miranitro.studio',
   phone: '+20 100 000 0000',
   whatsapp: '+20 100 000 0000',
@@ -615,12 +621,12 @@ export const ui = {
         'الريل بياخد ٣–٥ أيام. باكدج الموشن أسبوع لأسبوعين. الهوية الكاملة ٣–٤ أسابيع، وفيها جولتين تعديل. التسليم السريع ممكن لو الأجندة سامحة.'
       ),
       start: L(
-        'Great. The fastest way is the contact form at the bottom: name, brand, service, budget and a couple of lines about the idea. Mira replies within 24 hours with next steps.',
-        'تمام. أسرع طريقة هي فورم التواصل تحت: الاسم، البراند، الخدمة، الميزانية، وسطرين عن الفكرة. ميرا بترد في أقل من ٢٤ ساعة بالخطوات الجاية.'
+        'Great. The fastest way is the contact form at the bottom: name, brand, service, budget and a couple of lines about the idea. Mira reads every brief herself and comes back with next steps.',
+        'تمام. أسرع طريقة هي فورم التواصل تحت: الاسم، البراند، الخدمة، الميزانية، وسطرين عن الفكرة. ميرا بتقرا كل بريف بنفسها وبترجع بالخطوات الجاية.'
       ),
       contact: L(
-        'You can reach Mira at hello@miranitro.studio, or through the contact form on this page. She answers within 24 hours on weekdays.',
-        'تقدر توصل لميرا على hello@miranitro.studio، أو من فورم التواصل في الصفحة دي. بترد في أقل من ٢٤ ساعة في أيام الشغل.'
+        'Use the contact form on this page — that is where Mira reads briefs, and she answers every one herself.',
+        'استخدم فورم التواصل في الصفحة دي — ميرا بتقرا البريفات هنا، وبترد على كل واحد بنفسها.'
       ),
       hello: L(
         'Hey! Tell me what you’re working on — a reel, a launch, a brand, or a whole campaign — and I’ll point you to the right service.',

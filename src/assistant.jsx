@@ -282,9 +282,11 @@ export function ProjectModal({ project, onClose }) {
               <a className="btn btn-cream" href="#contact" onClick={onClose}>
                 {tr(ui.assistant.chips[3].label, lang)} <Icon name="arrow" />
               </a>
-              <a className="btn btn-ghost" href={`mailto:${CONTACT.email}`}>
-                {CONTACT.email}
-              </a>
+              {CONTACT.verified ? (
+                <a className="btn btn-ghost" href={`mailto:${CONTACT.email}`}>
+                  {CONTACT.email}
+                </a>
+              ) : null}
             </div>
           </div>
         </>

@@ -814,3 +814,9 @@
   .footer-cols { grid-template-columns: 1fr; }
   .footer-brand { grid-column: span 1; }
 }
+
+/* Latin-only values (email, phone) keep their own reading order inside RTL. */
+.contact-text strong.num { direction: ltr; unicode-bidi: isolate; }
+[dir='rtl'] .contact-text strong.num { text-align: right; }
+[dir='ltr'] .contact-text strong.num { text-align: left; }
+.footer-links li .num { direction: ltr; unicode-bidi: isolate; display: inline-block; }
